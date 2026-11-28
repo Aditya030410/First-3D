@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://duxguwbgqclb8"]
+
+[ext_resource type="PackedScene" uid="uid://b8qxulhdxriug" path="res://models/rack model/worn_metal_rack_4k.gltf" id="1_yv4nf"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_etipb"]
+points = PackedVector3Array(-0.46000007, -4.7838355e-10, -0.29706344, -0.46000007, -4.7838355e-10, 0.296946, -0.46000007, 0.0018598273, -0.29706344, -0.45964164, 0.05988645, -0.3, -0.45955205, -4.7838355e-10, -0.3, -0.45955205, -4.7838355e-10, 0.3, -0.45964164, 0.05988645, 0.3, -0.46000007, 0.0018598273, 0.296946, -0.45964164, 1.899814, -0.3, 0.455327, -4.7838355e-10, -0.3, 0.455327, -4.7838355e-10, 0.3, -0.45964164, 1.899814, 0.3, 0.45541665, 1.899814, -0.3, 0.45541665, 0.22987472, -0.3, 0.45541665, 0.22987472, 0.3, 0.45541665, 1.899814, 0.3)
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=2032546525]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1118115999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3090037, 0, 0.50425863)
+shape = SubResource("ConvexPolygonShape3D_etipb")
+
+[node name="worn_metal_rack_4k" parent="." unique_id=363827933 instance=ExtResource("1_yv4nf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3090037, 0, 0.50425863)

@@ -42,7 +42,7 @@ materials/extract_path=""
 _subresources={
 "materials": {
 "Modular_Interior_Wall_ugylefndw_High": {
-"use_external/enabled": true,
+"use_external/enabled": false,
 "use_external/fallback_path": "res://models/walls.tres",
 "use_external/path": "uid://bffjfbmbkiwpx"
 }
