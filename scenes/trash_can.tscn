@@ -19,6 +19,18 @@ points = PackedVector3Array(0.044284552, -0.035186265, -0.26922405, 0.044066727,
 [node name="metal_trash_can_4k" parent="." unique_id=63245593 instance=ExtResource("1_e4c1l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.472448, 1.1920929e-07, 0.36885333)
 
+[node name="metal_trash_can_handle_left" parent="metal_trash_can_4k" index="0" unique_id=536337278]
+visible = false
+
+[node name="metal_trash_can_lid" parent="metal_trash_can_4k" index="1" unique_id=1423690647]
+visible = false
+
+[node name="metal_trash_can" parent="metal_trash_can_4k" index="2" unique_id=198766767]
+visible = false
+
+[node name="metal_trash_can_handle_right" parent="metal_trash_can_4k" index="3" unique_id=1714736919]
+visible = false
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1024641862]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.032848835, 0, 0.36910194)
 shape = SubResource("ConvexPolygonShape3D_5w0rd")
@@ -34,3 +46,5 @@ shape = SubResource("ConvexPolygonShape3D_kbgun")
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=1561604208]
 transform = Transform3D(0.2514696, -0.9678652, 0, 0.9678652, 0.2514696, 0, 0, 0, 1, -0.4071144, 0.28585112, 0.36909455)
 shape = SubResource("ConvexPolygonShape3D_nd4gq")
+
+[editable path="metal_trash_can_4k"]
