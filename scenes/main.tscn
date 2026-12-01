@@ -30,7 +30,10 @@
 [ext_resource type="Script" uid="uid://dp0a3kyitpfy" path="res://scenes/jumpscare_are3d.gd" id="27_fv21b"]
 [ext_resource type="Texture2D" uid="uid://dqrv5hfdwrkvn" path="res://models/Gggggghg.jpg (1).png" id="28_yq6so"]
 [ext_resource type="Shader" uid="uid://b57sjvv60svdu" path="res://scenes/jumpscare_shader.gdshader" id="30_qkpxi"]
-[ext_resource type="AudioStream" uid="uid://dughsagrv5ljf" path="res://models/soumages-jumpscare-v3-335600.mp3" id="30_tel4y"]
+[ext_resource type="AudioStream" uid="uid://dughsagrv5ljf" path="res://Sounds/soumages-jumpscare-v3-335600.mp3" id="30_tel4y"]
+[ext_resource type="Script" uid="uid://b5kmnnr76buaf" path="res://scenes/intro.gd" id="32_qkpxi"]
+[ext_resource type="AudioStream" uid="uid://c5x04a382n2dv" path="res://Sounds/soundreality-keyboard-typing-sfx-525007.mp3" id="33_5q0nq"]
+[ext_resource type="PackedScene" uid="uid://cnvl58es882pf" path="res://scenes/key.tscn" id="34_dgi5k"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
 sky_top_color = Color(0.104206316, 0.09038638, 0.0018018048, 1)
@@ -474,7 +477,6 @@ transform = Transform3D(0.011102434, 0, -0.4148344, 0, 0.5119925, 0, 0.54904276,
 transform = Transform3D(-0.2882521, 0, 0.54121554, 0, 0.47178516, 0, -0.49861056, 0, -0.3128824, -12.617658, 0.019761208, -19.66186)
 
 [node name="wooden crate" parent="decors" unique_id=112609825 instance=ExtResource("20_2wyq8")]
-transform = Transform3D(1.0113343, 0, 0, 0, 0.8353737, 0, 0, 0, 1.1236632, -8.618041, 0.021223847, -24.782663)
 
 [node name="chandelier" parent="decors" unique_id=1334646379 instance=ExtResource("21_vxglm")]
 transform = Transform3D(1.4185003, 0, 0, 0, 0.7174233, 0, 0, 0, 1.3185765, -10.488798, 2.9340844, -21.157238)
@@ -849,3 +851,37 @@ stream = ExtResource("30_tel4y")
 attenuation_model = 3
 volume_db = 15.0
 max_db = 6.0
+
+[node name="intro" type="CanvasLayer" parent="." unique_id=2020781102]
+visible = false
+script = ExtResource("32_qkpxi")
+
+[node name="ColorRect" type="ColorRect" parent="intro" unique_id=1897566111]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="intro" unique_id=175234032]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -468.0
+offset_top = -7.0
+offset_right = 408.0
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "They say the Vance house never lets anyone leave."
+horizontal_alignment = 1
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="intro" unique_id=1277973218]
+stream = ExtResource("33_5q0nq")
+
+[node name="key" parent="." unique_id=2130604991 instance=ExtResource("34_dgi5k")]
+transform = Transform3D(0.41238108, 0, 0, 0, 0.44310498, 0, 0, 0, 0.5146834, -19.193949, 1.3144501, -58.761124)
