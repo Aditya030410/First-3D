@@ -34,6 +34,8 @@
 [ext_resource type="Script" uid="uid://b5kmnnr76buaf" path="res://scenes/intro.gd" id="32_qkpxi"]
 [ext_resource type="AudioStream" uid="uid://c5x04a382n2dv" path="res://Sounds/soundreality-keyboard-typing-sfx-525007.mp3" id="33_5q0nq"]
 [ext_resource type="PackedScene" uid="uid://cnvl58es882pf" path="res://scenes/key.tscn" id="34_dgi5k"]
+[ext_resource type="Script" uid="uid://dr4ojl6nwbkf7" path="res://scenes/hud.gd" id="35_j8jky"]
+[ext_resource type="FontFile" uid="uid://be53esioi0muw" path="res://models/SpecialElite-Regular.ttf" id="36_kmb1v"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
 sky_top_color = Color(0.104206316, 0.09038638, 0.0018018048, 1)
@@ -468,7 +470,7 @@ transform = Transform3D(1.4, 0, 0, 0, 1.3783363, 0.24533461, 0, -0.24533461, 1.3
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 5.3589725, -0.0012718514, -20.891182)
 
 [node name="metal bin" parent="decors" unique_id=1715991875 instance=ExtResource("16_yc10j")]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 6.9085674, -0.0013232343, -22.531452)
+transform = Transform3D(0.6729254, 0, 0, 0, 0.62905926, 0, 0, 0, 0.8, 6.9085674, -0.0013232343, -22.531452)
 
 [node name="metal rack" parent="decors" unique_id=2032546525 instance=ExtResource("18_y6deb")]
 transform = Transform3D(0.011102434, 0, -0.4148344, 0, 0.5119925, 0, 0.54904276, 0, 0.008388551, -6.462486, 0.019004751, -19.417805)
@@ -486,7 +488,7 @@ transform = Transform3D(0.14099397, 0, 0, 0, 0.27877545, 0, 0, 0, 0.15167874, 0,
 light_color = Color(0.69, 0, 0, 1)
 light_energy = 5.0
 shadow_enabled = true
-omni_range = 15.0
+omni_range = 20.0
 
 [node name="table" parent="decors" unique_id=2141964795 instance=ExtResource("22_2f3dj")]
 transform = Transform3D(-5.0828028e-08, 0, -0.6690659, 0, 0.8656724, 0, 1.1628097, 0, -2.92458e-08, -7.6938562, 1.2254794, -21.311558)
@@ -495,7 +497,7 @@ transform = Transform3D(-5.0828028e-08, 0, -0.6690659, 0, 0.8656724, 0, 1.162809
 transform = Transform3D(-3.0642603e-08, 0, -0.40290356, 0, 0.6138937, 0, 0.70102096, 0, -1.7611475e-08, -7.8174357, 1.6503981, -20.983562)
 
 [node name="gothic cabinet" parent="decors" unique_id=935931684 instance=ExtResource("24_fv21b")]
-transform = Transform3D(-1.6238927e-08, 0, 0.30391583, 0, 0.41558772, 0, -0.3715034, 0, -1.3284584e-08, -13.088905, 1.2253531, -22.764206)
+transform = Transform3D(0.3715034, 0, 0, 0, 0.41558772, 0, 0, 0, 0.30391583, -9.936437, 1.2253531, -23.312527)
 
 [node name="lantern" parent="decors" unique_id=548388400 instance=ExtResource("24_2wyq8")]
 transform = Transform3D(2.0529783, 0, 0, 0, 1.6557139, 0, 0, 0, 2.648502, -8.623795, 0.019186001, -19.570448)
@@ -884,4 +886,41 @@ horizontal_alignment = 1
 stream = ExtResource("33_5q0nq")
 
 [node name="key" parent="." unique_id=2130604991 instance=ExtResource("34_dgi5k")]
-transform = Transform3D(0.41238108, 0, 0, 0, 0.44310498, 0, 0, 0, 0.5146834, -19.193949, 1.3144501, -58.761124)
+transform = Transform3D(0.41238108, 0, 0, 0, 0.44310498, 0, 0, 0, 0.5146834, -19.193949, 1.2439291, -59.328648)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1373167206]
+script = ExtResource("35_j8jky")
+
+[node name="Label" type="Label" parent="HUD" unique_id=659375340]
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 81.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.5529556, 0.55295557, 0.55295557, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("36_kmb1v")
+theme_override_font_sizes/font_size = 20
+text = "Keys : 0"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="HUD" unique_id=56690230]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.0
+offset_top = -18.25
+offset_right = 41.0
+offset_bottom = 18.25
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.41215244, 0.4121525, 0.41215235, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("36_kmb1v")
+theme_override_font_sizes/font_size = 20
+text = "[E] Open"
+horizontal_alignment = 1

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dmg8y3bn2xsht"]
 
 [ext_resource type="Script" uid="uid://b5d60k0v7x6b6" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://bgmw3xuxof1cm" path="res://scenes/ray_cast_3d.gd" id="2_g2els"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_cekx0"]
 
@@ -31,3 +32,9 @@ light_color = Color(0.92941177, 0.8235294, 0.79607844, 1)
 light_energy = 4.0
 spot_range = 100.0
 spot_angle_attenuation = 2.5
+
+[node name="RayCast3D" type="RayCast3D" parent="head/Camera3D" unique_id=114913180]
+target_position = Vector3(0, 0, -3)
+collision_mask = 31
+collide_with_areas = true
+script = ExtResource("2_g2els")

@@ -16,3 +16,5 @@ func _input(event):
 		opened = true
 		$PromptLabel.visible = false
 		$wooden_crate_01_4k/AnimationPlayer.play("crate_open")
+		await get_tree().create_timer(1.0).timeout
+		get_tree().call_group("chest_key", "unlock")
