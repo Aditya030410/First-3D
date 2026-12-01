@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bxtxxm2py6r8q"
-path="res://.godot/imported/castle_wall_sbjfn_high.glb-84fb16907f24212440c2459411737d47.scn"
+path="res://.godot/imported/castle_wall_sbjfn_high.glb-a4fffe36ae8decff8124d444cbe249b0.scn"
 
 [deps]
 
-source_file="res://models/castle_wall_sbjfn_high.glb"
-dest_files=["res://.godot/imported/castle_wall_sbjfn_high.glb-84fb16907f24212440c2459411737d47.scn"]
+source_file="res://models/boundarywall/castle_wall_sbjfn_high.glb"
+dest_files=["res://.godot/imported/castle_wall_sbjfn_high.glb-a4fffe36ae8decff8124d444cbe249b0.scn"]
 
 [params]
 
