@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dmg8y3bn2xsht"]
 
-[ext_resource type="Script" uid="uid://b5d60k0v7x6b6" path="res://scripts/player.gd" id="1_3vyb7"]
-[ext_resource type="Script" uid="uid://bgmw3xuxof1cm" path="res://scenes/ray_cast_3d.gd" id="2_g2els"]
+[ext_resource type="Script" uid="uid://b5d60k0v7x6b6" path="res://scripts/player.gd" id="1_6kpdl"]
+[ext_resource type="Script" uid="uid://bgmw3xuxof1cm" path="res://scripts/ray_cast_3d.gd" id="2_fsrwx"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_cekx0"]
 
@@ -10,7 +10,7 @@ points = PackedVector3Array(-0.5, -0.5, 0, -0.49765074, -0.5, -0.049040705, -0.4
 
 [node name="player" type="CharacterBody3D" unique_id=1785011853]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 36.21979)
-script = ExtResource("1_3vyb7")
+script = ExtResource("1_6kpdl")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1244256982]
 transform = Transform3D(2, 0, 0, 0, 2.642, 0, 0, 0, 2, 0, 3.4836063, 0)
@@ -34,7 +34,8 @@ spot_range = 100.0
 spot_angle_attenuation = 2.5
 
 [node name="RayCast3D" type="RayCast3D" parent="head/Camera3D" unique_id=114913180]
-target_position = Vector3(0, 0, -3)
+target_position = Vector3(0, 0, -2.5)
 collision_mask = 31
+hit_from_inside = true
 collide_with_areas = true
-script = ExtResource("2_g2els")
+script = ExtResource("2_fsrwx")

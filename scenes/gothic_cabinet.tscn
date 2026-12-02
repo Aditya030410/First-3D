@@ -1,10 +1,10 @@
 [gd_scene format=4 uid="uid://yvxhapuwwpkj"]
 
-[ext_resource type="Texture2D" uid="uid://dmyyksnwmxvcj" path="res://models/GothicCabinet_01_4k.gltf/textures/GothicCabinet_01_diff_4k.jpg" id="1_1ehrh"]
-[ext_resource type="Texture2D" uid="uid://b4x87kwe5bedj" path="res://models/GothicCabinet_01_4k.gltf/textures/GothicCabinet_01_arm_4k.jpg" id="2_h4inw"]
-[ext_resource type="Texture2D" uid="uid://ckrgncyquqitd" path="res://models/GothicCabinet_01_4k.gltf/textures/GothicCabinet_01_nor_gl_4k.jpg" id="3_p2uxl"]
-[ext_resource type="Script" uid="uid://dhneu70ob1qij" path="res://scenes/lower_zone.gd" id="4_wabmj"]
-[ext_resource type="Script" uid="uid://fk7ypy60ju1m" path="res://scenes/upper_zone.gd" id="5_16nvc"]
+[ext_resource type="Texture2D" uid="uid://dmyyksnwmxvcj" path="res://models/GothicCabinet_01_4k.gltf/textures/GothicCabinet_01_diff_4k.jpg" id="1_3mvfw"]
+[ext_resource type="Texture2D" uid="uid://b4x87kwe5bedj" path="res://models/GothicCabinet_01_4k.gltf/textures/GothicCabinet_01_arm_4k.jpg" id="2_1tfk4"]
+[ext_resource type="Texture2D" uid="uid://ckrgncyquqitd" path="res://models/GothicCabinet_01_4k.gltf/textures/GothicCabinet_01_nor_gl_4k.jpg" id="3_x3kxt"]
+[ext_resource type="Script" uid="uid://dhneu70ob1qij" path="res://scripts/lower_zone.gd" id="4_a8bu1"]
+[ext_resource type="Script" uid="uid://fk7ypy60ju1m" path="res://scripts/upper_zone.gd" id="5_8542g"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cgsqu"]
 points = PackedVector3Array(-0.8595718, 2.320921, -0.455717, -0.8595718, 2.320921, 0.50598085, -0.8595718, 2.3248496, -0.455717, -0.81009763, -7.45048e-08, -0.45730758, -0.85755247, 1.2440023, -0.45253587, 0.8594037, 2.320921, 0.50598085, -0.8595718, 2.3248496, 0.50568265, -0.85755247, 1.2474688, 0.5124425, -0.8573842, 1.2437713, 0.5127408, -0.8077417, 1.2456201, 0.5556861, -0.85687935, 2.327854, -0.455717, -0.81009763, 2.2774744, -0.45730758, 0.8099295, -7.45048e-08, -0.45730758, -0.81009763, -7.45048e-08, 0.45806497, 0.85957193, 2.3248496, 0.50568265, 0.806564, 1.2456201, 0.5556861, 0.8563746, 1.2437713, 0.5127408, -0.85687935, 2.327854, 0.50279975, -0.80925626, 0.23710684, 0.5571773, -0.7099713, 0.23710684, 0.5582708, -0.8161557, 2.3609009, -0.455717, -0.7081202, 2.285794, -0.45730758, 0.85671127, 1.2440023, -0.45253587, 0.8099295, -7.45048e-08, 0.45806497, 0.8099295, 2.2774744, -0.45730758, 0.85957193, 2.3248496, -0.455717, -0.7705519, 0.03443358, 0.50936085, -0.7789659, 0.031198205, 0.50389326, 0.85654294, 1.2474688, 0.5124425, 0.85671127, 2.327854, 0.50279975, 0.7087935, 0.23710684, 0.5582708, 0.8079102, 0.23710684, 0.5571773, -0.8161557, 2.3609009, 0.463632, -0.7577627, 0.036513466, 0.5117467, 0.8159876, 2.3609009, -0.455717, 0.70795214, 2.285794, -0.45730758, 0.77778816, 0.031198205, 0.50389326, 0.76937413, 0.03443358, 0.50936085, 0.85671127, 2.327854, -0.455717, 0.8159876, 2.3609009, 0.463632, 0.7565849, 0.036513466, 0.5117467)
@@ -24,14 +24,14 @@ points = PackedVector3Array(-0.0135166645, -0.38364708, -0.02010116, -0.01157664
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pyr21"]
 resource_name = "GothicCabinet_01"
 cull_mode = 2
-albedo_texture = ExtResource("1_1ehrh")
+albedo_texture = ExtResource("1_3mvfw")
 metallic = 1.0
-metallic_texture = ExtResource("2_h4inw")
+metallic_texture = ExtResource("2_1tfk4")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("2_h4inw")
+roughness_texture = ExtResource("2_1tfk4")
 roughness_texture_channel = 1
 normal_enabled = true
-normal_texture = ExtResource("3_p2uxl")
+normal_texture = ExtResource("3_x3kxt")
 metadata/_gltf_primary_texture_coord = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_5kw4c"]
@@ -319,10 +319,10 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_2ebwj")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cekx0"]
-size = Vector3(1.6782227, 1, 1)
+size = Vector3(1.6782227, 1, 0.50097656)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pw15y"]
-size = Vector3(1.6733398, 0.9057617, 0.72265625)
+size = Vector3(1.6733398, 0.9057617, 0.50634766)
 
 [node name="StaticBody3D" type="StaticBody3D" unique_id=935931684]
 
@@ -385,17 +385,19 @@ transform = Transform3D(0.9811858, 0, 0.19306599, 0, 1, 0, -0.19306599, 0, 0.981
 mesh = SubResource("ArrayMesh_6j562")
 
 [node name="LowerZone" type="Area3D" parent="." unique_id=302866645]
-script = ExtResource("4_wabmj")
+collision_layer = 2
+script = ExtResource("4_a8bu1")
 anim_name = "open_lower"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LowerZone" unique_id=1471890486]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33911133, 0.66957635, 0.99116135)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33911133, 0.66957635, 1.2406731)
 shape = SubResource("BoxShape3D_cekx0")
 
 [node name="UpperZone" type="Area3D" parent="." unique_id=1107526118]
-script = ExtResource("5_16nvc")
+collision_layer = 2
+script = ExtResource("5_8542g")
 anim_name = "open_upper"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="UpperZone" unique_id=1791536648]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2902388, 1.8321693, 1.1411796)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2902388, 1.8321693, 1.2493339)
 shape = SubResource("BoxShape3D_pw15y")

@@ -27,14 +27,14 @@
 [ext_resource type="PackedScene" uid="uid://dmg8y3bn2xsht" path="res://scenes/player.tscn" id="25_2wyq8"]
 [ext_resource type="PackedScene" uid="uid://krjpo0syxuhw" path="res://scenes/boundary_walls.tscn" id="25_og1vs"]
 [ext_resource type="Shader" uid="uid://bsytfl2smcx5x" path="res://scenes/jumpscare.gdshader" id="27_2f3dj"]
-[ext_resource type="Script" uid="uid://dp0a3kyitpfy" path="res://scenes/jumpscare_are3d.gd" id="27_fv21b"]
+[ext_resource type="Script" uid="uid://dp0a3kyitpfy" path="res://scripts/jumpscare_are3d.gd" id="27_fv21b"]
 [ext_resource type="Texture2D" uid="uid://dqrv5hfdwrkvn" path="res://models/Gggggghg.jpg (1).png" id="28_yq6so"]
 [ext_resource type="Shader" uid="uid://b57sjvv60svdu" path="res://scenes/jumpscare_shader.gdshader" id="30_qkpxi"]
 [ext_resource type="AudioStream" uid="uid://dughsagrv5ljf" path="res://Sounds/soumages-jumpscare-v3-335600.mp3" id="30_tel4y"]
-[ext_resource type="Script" uid="uid://b5kmnnr76buaf" path="res://scenes/intro.gd" id="32_qkpxi"]
+[ext_resource type="Script" uid="uid://b5kmnnr76buaf" path="res://scripts/intro.gd" id="32_qkpxi"]
 [ext_resource type="AudioStream" uid="uid://c5x04a382n2dv" path="res://Sounds/soundreality-keyboard-typing-sfx-525007.mp3" id="33_5q0nq"]
 [ext_resource type="PackedScene" uid="uid://cnvl58es882pf" path="res://scenes/key.tscn" id="34_dgi5k"]
-[ext_resource type="Script" uid="uid://dr4ojl6nwbkf7" path="res://scenes/hud.gd" id="35_j8jky"]
+[ext_resource type="Script" uid="uid://dr4ojl6nwbkf7" path="res://scripts/hud.gd" id="35_j8jky"]
 [ext_resource type="FontFile" uid="uid://be53esioi0muw" path="res://models/SpecialElite-Regular.ttf" id="36_kmb1v"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
@@ -100,6 +100,36 @@ shader_parameter/roll_speed = 0.1
 shader_parameter/roll_strength = 0.15
 shader_parameter/glow_strength = 0.25
 shader_parameter/glow_threshold = 0.65
+
+[sub_resource type="GDScript" id="GDScript_kmb1v"]
+script/source = "extends StaticBody3D
+
+var opened = false
+var prompt_text = \"[E] Collect\"
+
+func interact():
+	if opened:
+		return
+	opened = true
+	get_tree().call_group(\"hud\", \"add_key\")
+	get_tree().call_group(\"hud\", \"show_prompt\", false, \"\")
+	queue_free()
+"
+
+[sub_resource type="GDScript" id="GDScript_fuf3a"]
+script/source = "extends StaticBody3D
+
+var opened = false
+var prompt_text = \"[E] Collect\"
+
+func interact():
+	if opened:
+		return
+	opened = true
+	get_tree().call_group(\"hud\", \"add_key\")
+	get_tree().call_group(\"hud\", \"show_prompt\", false, \"\")
+	queue_free()
+"
 
 [node name="main" type="Node3D" unique_id=527964829]
 
@@ -885,8 +915,16 @@ horizontal_alignment = 1
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="intro" unique_id=1277973218]
 stream = ExtResource("33_5q0nq")
 
-[node name="key" parent="." unique_id=2130604991 instance=ExtResource("34_dgi5k")]
+[node name="key" parent="." unique_id=2130604991 groups=["chest_key"] instance=ExtResource("34_dgi5k")]
 transform = Transform3D(0.41238108, 0, 0, 0, 0.44310498, 0, 0, 0, 0.5146834, -19.193949, 1.2439291, -59.328648)
+
+[node name="key2" parent="." unique_id=1445367764 instance=ExtResource("34_dgi5k")]
+transform = Transform3D(0.41238108, 0, 0, 0, 0.44310498, 0, 0, 0, 0.5146834, -25.652689, 10.087685, -53.584915)
+script = SubResource("GDScript_kmb1v")
+
+[node name="key3" parent="." unique_id=1346087191 instance=ExtResource("34_dgi5k")]
+transform = Transform3D(0.3875169, 0.1515348, -7.693793e-09, 0, -1.9368734e-08, -0.5146834, -0.1410277, 0.4163883, -2.1141059e-08, 51.58974, 4.591466, -34.8027)
+script = SubResource("GDScript_fuf3a")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1373167206]
 script = ExtResource("35_j8jky")
@@ -905,7 +943,6 @@ text = "Keys : 0"
 horizontal_alignment = 1
 
 [node name="PromptLabel" type="Label" parent="HUD" unique_id=56690230]
-modulate = Color(1, 1, 1, 0)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -922,5 +959,5 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_fonts/font = ExtResource("36_kmb1v")
 theme_override_font_sizes/font_size = 20
-text = "[E] Open"
+text = "[E] Collect"
 horizontal_alignment = 1
