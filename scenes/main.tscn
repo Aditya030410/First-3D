@@ -141,10 +141,10 @@ environment = SubResource("Environment_jyhfs")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1505392667]
 visible = false
 
-[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=163482413]
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=163482413 groups=["grass"]]
 use_collision = true
 
-[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=243095684]
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=243095684 groups=["grass"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.160923, -0.0025024414)
 use_collision = true
 size = Vector3(126.700005, 0.24407959, 149.1)
@@ -429,37 +429,37 @@ transform = Transform3D(4.8403683, 0, 0, 0, 4.0085325, 0, 0, 0, 1.2342478, -25.6
 
 [node name="FLoor and Ceiling" type="Node3D" parent="." unique_id=1356190905]
 
-[node name="StaticBody3D2" parent="FLoor and Ceiling" unique_id=408626482 instance=ExtResource("6_tefeu")]
+[node name="StaticBody3D2" parent="FLoor and Ceiling" unique_id=408626482 groups=["wood"] instance=ExtResource("6_tefeu")]
 transform = Transform3D(-4.2571735, 8.742278e-08, 0, -3.7217393e-07, -1, 0, 0, 0, 11.341347, -46.247433, 6.348447, -27.002312)
 
-[node name="StaticBody3D3" parent="FLoor and Ceiling" unique_id=1145557292 instance=ExtResource("6_tefeu")]
+[node name="StaticBody3D3" parent="FLoor and Ceiling" unique_id=1145557292 groups=["wood"] instance=ExtResource("6_tefeu")]
 transform = Transform3D(-4.2571735, 8.742278e-08, 0, -3.7217393e-07, -1, 0, 0, 0, 11.341347, -38.030304, 6.348447, -27.002312)
 
-[node name="StaticBody3D4" parent="FLoor and Ceiling" unique_id=382692363 instance=ExtResource("6_tefeu")]
+[node name="StaticBody3D4" parent="FLoor and Ceiling" unique_id=382692363 groups=["wood"] instance=ExtResource("6_tefeu")]
 transform = Transform3D(-4.2571735, 8.742278e-08, 0, -3.7217393e-07, -1, 0, 0, 0, 11.341347, -30.11491, 6.348447, -27.002312)
 
-[node name="StaticBody3D5" parent="FLoor and Ceiling" unique_id=684863693 instance=ExtResource("6_tefeu")]
+[node name="StaticBody3D5" parent="FLoor and Ceiling" unique_id=684863693 groups=["wood"] instance=ExtResource("6_tefeu")]
 transform = Transform3D(-4.2571735, 8.742278e-08, 0, -3.7217393e-07, -1, 0, 0, 0, 9.581038, -22.232525, 6.348447, -32.63804)
 
-[node name="StaticBody3D19" parent="FLoor and Ceiling" unique_id=938940105 instance=ExtResource("6_tefeu")]
+[node name="StaticBody3D19" parent="FLoor and Ceiling" unique_id=938940105 groups=["wood"] instance=ExtResource("6_tefeu")]
 transform = Transform3D(-4.2571735, 8.742278e-08, 0, -3.7217393e-07, -1, 0, 0, 0, 0.99997777, -22.232525, 6.348447, -16.45972)
 
-[node name="StaticBody3D6" parent="FLoor and Ceiling" unique_id=19585462 instance=ExtResource("6_tefeu")]
+[node name="StaticBody3D6" parent="FLoor and Ceiling" unique_id=19585462 groups=["wood"] instance=ExtResource("6_tefeu")]
 transform = Transform3D(-4.2571735, 8.742278e-08, 0, -3.7217393e-07, -1, 0, 0, 0, 11.341347, -13.882404, 6.348447, -27.17052)
 
-[node name="StaticBody3D7" parent="FLoor and Ceiling" unique_id=263940898 instance=ExtResource("6_tefeu")]
+[node name="StaticBody3D7" parent="FLoor and Ceiling" unique_id=263940898 groups=["wood"] instance=ExtResource("6_tefeu")]
 transform = Transform3D(-4.2571735, 8.742278e-08, 0, -3.7217393e-07, -1, 0, 0, 0, 11.341347, -46.247433, 0.31751347, -27.002312)
 
-[node name="StaticBody3D8" parent="FLoor and Ceiling" unique_id=286935888 instance=ExtResource("6_tefeu")]
+[node name="StaticBody3D8" parent="FLoor and Ceiling" unique_id=286935888 groups=["wood"] instance=ExtResource("6_tefeu")]
 transform = Transform3D(-4.2571735, 8.742278e-08, 0, -3.7217393e-07, -1, 0, 0, 0, 11.341347, -38.030304, 0.31751347, -27.002312)
 
-[node name="StaticBody3D9" parent="FLoor and Ceiling" unique_id=1077675627 instance=ExtResource("6_tefeu")]
+[node name="StaticBody3D9" parent="FLoor and Ceiling" unique_id=1077675627 groups=["wood"] instance=ExtResource("6_tefeu")]
 transform = Transform3D(-4.2571735, 8.742278e-08, 0, -3.7217393e-07, -1, 0, 0, 0, 11.341347, -30.11491, 0.31751347, -27.002312)
 
-[node name="StaticBody3D10" parent="FLoor and Ceiling" unique_id=1544073715 instance=ExtResource("6_tefeu")]
+[node name="StaticBody3D10" parent="FLoor and Ceiling" unique_id=1544073715 groups=["wood"] instance=ExtResource("6_tefeu")]
 transform = Transform3D(-4.2571735, 8.742278e-08, 0, -3.7217393e-07, -1, 0, 0, 0, 11.341347, -22.232525, 0.31751347, -27.002312)
 
-[node name="StaticBody3D11" parent="FLoor and Ceiling" unique_id=1685653440 instance=ExtResource("6_tefeu")]
+[node name="StaticBody3D11" parent="FLoor and Ceiling" unique_id=1685653440 groups=["wood"] instance=ExtResource("6_tefeu")]
 transform = Transform3D(-4.2571735, 8.742278e-08, 0, -3.7217393e-07, -1, 0, 0, 0, 11.341347, -13.882404, 0.31751347, -27.024832)
 
 [node name="StaticBody3D12" parent="FLoor and Ceiling" unique_id=2102582769 instance=ExtResource("6_tefeu")]
@@ -498,7 +498,7 @@ transform = Transform3D(0.70573634, 0, 0, 0, 0.72845834, 0, 0, 0, 1, 0, 0, 0)
 [node name="metal rim" parent="decors" unique_id=558704081 instance=ExtResource("14_0ld40")]
 transform = Transform3D(1.4, 0, 0, 0, 1.3783363, 0.24533461, 0, -0.24533461, 1.3783363, 2.3147168, -0.58692294, -1.3012733)
 
-[node name="picnic bench" parent="decors" unique_id=1740812388 instance=ExtResource("15_gqmmt")]
+[node name="picnic bench" parent="decors" unique_id=1740812388 groups=["wood"] instance=ExtResource("15_gqmmt")]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 5.3589725, -0.0012718514, -20.891182)
 
 [node name="metal bin" parent="decors" unique_id=1715991875 instance=ExtResource("16_yc10j")]

@@ -13,6 +13,7 @@ var t_bob = 0.0
 
 
 var step_timer = 0.0
+var current_step = null
 
 #fov var
 const BASE_FOV = 75.0 
@@ -83,22 +84,33 @@ func _headbob(time) -> Vector3:
 	return pos
 
 func _footsteps(delta):
-	if not is_on_floor() or velocity.length() < 0.5:
+	var moving = is_on_floor() and velocity.length() > 0.5
+	if not moving:
 		step_timer = 0.0
+		_stop_steps()
 		return
 	var sprinting = Input.is_action_pressed("sprint")
-	step_timer -= delta
-	if step_timer > 0.0:
-		return
-	step_timer = 0.3 if sprinting else 0.5
-	var step_player = null
+	var wanted = null
 	var c = $FloorRay.get_collider()
-	print("ray: ", c, " ", c.get_groups() if c else "nothing")
 	if c:
 		if c.is_in_group("wood"):
-			step_player = $WoodSteps
+			wanted = $WoodSteps
 		elif c.is_in_group("grass"):
-			step_player = $GrassSteps
-	if step_player:
-		step_player.pitch_scale = 1.3 if sprinting else 1.0
-		step_player.play()
+			wanted = $GrassSteps
+	if wanted != current_step:
+		_stop_steps()
+		current_step = wanted
+	if current_step == $WoodSteps:
+		current_step.pitch_scale = 1.3 if sprinting else 1.0
+		if not current_step.playing:
+			current_step.play()
+	elif current_step == $GrassSteps:
+		step_timer -= delta
+		if step_timer <= 0.0:
+			step_timer = 0.3 if sprinting else 0.5
+			$GrassSteps.pitch_scale = 1.3 if sprinting else 1.0
+			$GrassSteps.play()
+func _stop_steps():
+	$WoodSteps.stop()
+	$GrassSteps.stop()
+	current_step = null
