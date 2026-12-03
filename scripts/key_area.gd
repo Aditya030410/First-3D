@@ -5,7 +5,6 @@ var prompt_text = "[E] Collect"
 
 
 func _ready():
-	print(get_parent().name, " ", get_parent().is_in_group("chest_key"))
 	if get_parent().is_in_group("chest_key"):
 		done = true
 		add_to_group("chest_key_area")

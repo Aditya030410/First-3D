@@ -20,4 +20,3 @@ func _physics_process(_delta):
 			looking = true
 			txt = c.prompt_text
 	get_tree().call_group("hud", "show_prompt", looking, txt)
-	print(looking, " ", txt)

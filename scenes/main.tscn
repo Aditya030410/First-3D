@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://yvxhapuwwpkj" path="res://scenes/gothic_cabinet.tscn" id="24_fv21b"]
 [ext_resource type="PackedScene" uid="uid://dmg8y3bn2xsht" path="res://scenes/player.tscn" id="25_2wyq8"]
 [ext_resource type="PackedScene" uid="uid://krjpo0syxuhw" path="res://scenes/boundary_walls.tscn" id="25_og1vs"]
+[ext_resource type="PackedScene" uid="uid://jolys87nsptx" path="res://scenes/Street_lamp.tscn" id="26_pibwh"]
 [ext_resource type="Shader" uid="uid://bsytfl2smcx5x" path="res://scenes/jumpscare.gdshader" id="27_2f3dj"]
 [ext_resource type="Script" uid="uid://dp0a3kyitpfy" path="res://scripts/jumpscare_are3d.gd" id="27_fv21b"]
 [ext_resource type="Texture2D" uid="uid://dqrv5hfdwrkvn" path="res://models/Gggggghg.jpg (1).png" id="28_yq6so"]
@@ -36,6 +37,7 @@
 [ext_resource type="PackedScene" uid="uid://cnvl58es882pf" path="res://scenes/key.tscn" id="34_dgi5k"]
 [ext_resource type="Script" uid="uid://dr4ojl6nwbkf7" path="res://scripts/hud.gd" id="35_j8jky"]
 [ext_resource type="FontFile" uid="uid://be53esioi0muw" path="res://models/SpecialElite-Regular.ttf" id="36_kmb1v"]
+[ext_resource type="PackedScene" uid="uid://gibp1rx2schk" path="res://scenes/tree.tscn" id="38_pibwh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
 sky_top_color = Color(0.104206316, 0.09038638, 0.0018018048, 1)
@@ -538,6 +540,21 @@ light_color = Color(0.8552414, 0.5503227, 0, 1)
 light_energy = 3.0
 omni_range = 20.0
 
+[node name="Streetlamps" parent="decors" unique_id=1337229971 instance=ExtResource("26_pibwh")]
+transform = Transform3D(-0.19990446, 0, -0.0061812745, 0, 0.2, 0, 0.0061812745, 0, -0.19990446, 5.9526424, 1.5322206, -3.772626)
+
+[node name="Streetlamps2" parent="decors" unique_id=1055702039 instance=ExtResource("26_pibwh")]
+transform = Transform3D(-0.19990446, 0, -0.0061812745, 0, 0.2, 0, 0.0061812745, 0, -0.19990446, 5.9526424, 1.5278642, -13.656428)
+
+[node name="Streetlamps3" parent="decors" unique_id=1827836427 instance=ExtResource("26_pibwh")]
+transform = Transform3D(-0.19990446, 0, -0.0061812745, 0, 0.2, 0, 0.0061812745, 0, -0.19990446, 5.9526424, 1.5366721, -23.02478)
+
+[node name="Streetlamps4" parent="decors" unique_id=489258390 instance=ExtResource("26_pibwh")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -14.603761, 1.5120637, -9.2801895)
+
+[node name="Streetlamps5" parent="decors" unique_id=1097168584 instance=ExtResource("26_pibwh")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -14.603761, 1.5120637, 0.9156313)
+
 [node name="Boundary" type="Node3D" parent="." unique_id=447969428]
 
 [node name="StaticBody3D2" parent="Boundary" unique_id=261349118 instance=ExtResource("25_og1vs")]
@@ -553,7 +570,7 @@ transform = Transform3D(2.142349, 0, 0, 0, 3.3885658, 0, 0, 0, 1.583224, -46.461
 transform = Transform3D(2.142349, 0, 0, 0, 3.3885658, 0, 0, 0, 1.583224, -40.852825, -0.10286373, 71.44023)
 
 [node name="StaticBody3D6" parent="Boundary" unique_id=211473931 instance=ExtResource("25_og1vs")]
-transform = Transform3D(2.142349, 0, 0, 0, 3.3885658, 0, 0, 0, 1.583224, -35.10061, -0.10286373, 71.44023)
+transform = Transform3D(2.142349, 0, 0, 0, 3.3885658, 0, 0, 0, 1.583224, -34.886456, -0.13418144, 71.44023)
 
 [node name="StaticBody3D7" parent="Boundary" unique_id=195266647 instance=ExtResource("25_og1vs")]
 transform = Transform3D(2.142349, 0, 0, 0, 3.3885658, 0, 0, 0, 1.583224, -29.354, -0.10286373, 71.44023)
@@ -961,3 +978,18 @@ theme_override_fonts/font = ExtResource("36_kmb1v")
 theme_override_font_sizes/font_size = 20
 text = "[E] Collect"
 horizontal_alignment = 1
+
+[node name="Narrator" type="Label" parent="HUD" unique_id=286894174]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Tree" parent="." unique_id=1197803968 instance=ExtResource("38_pibwh")]
+transform = Transform3D(-10.062003, 0, 3.3630428, 0, 9.621, 0, -2.6064653, 0, -12.982699, -37.593903, -0.66515505, 61.590324)

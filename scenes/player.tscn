@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b5d60k0v7x6b6" path="res://scripts/player.gd" id="1_6kpdl"]
 [ext_resource type="Script" uid="uid://bgmw3xuxof1cm" path="res://scripts/ray_cast_3d.gd" id="2_fsrwx"]
+[ext_resource type="AudioStream" uid="uid://dh2e0g5mljm1g" path="res://Sounds/dragon-studio-footsteps-on-wood-397989.mp3" id="3_dqkch"]
+[ext_resource type="AudioStream" uid="uid://cpqwe8gm8s8vr" path="res://Sounds/freesound_community-running-in-grass-6237.mp3" id="4_qlg0r"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_cekx0"]
 
@@ -39,3 +41,18 @@ collision_mask = 31
 hit_from_inside = true
 collide_with_areas = true
 script = ExtResource("2_fsrwx")
+
+[node name="WoodSteps" type="AudioStreamPlayer3D" parent="." unique_id=1088740054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8331176, 0)
+stream = ExtResource("3_dqkch")
+volume_db = 3.0
+
+[node name="GrassSteps" type="AudioStreamPlayer3D" parent="." unique_id=1392167138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8054435, 0)
+stream = ExtResource("4_qlg0r")
+volume_db = 3.0
+
+[node name="FloorRay" type="RayCast3D" parent="." unique_id=777038673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+target_position = Vector3(0, -3, 0)
+collision_mask = 255

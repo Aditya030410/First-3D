@@ -11,11 +11,16 @@ const BOB_FREQ = 2.0
 const BOB_AMP = 0.08
 var t_bob = 0.0
 
+
+var step_timer = 0.0
+
 #fov var
 const BASE_FOV = 75.0 
 const FOV_CHANGE = 1.5
 @onready var head = $head
 @onready var camera = $head/Camera3D
+
+
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -68,11 +73,32 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
+	_footsteps(delta)
+	
 	
 func _headbob(time) -> Vector3:
 	var pos = Vector3.ZERO
 	pos.y = sin(time * BOB_FREQ) * BOB_AMP
 	pos.x = cos(time * BOB_FREQ / 2) * BOB_AMP
 	return pos
-		
-	
+
+func _footsteps(delta):
+	if not is_on_floor() or velocity.length() < 0.5:
+		step_timer = 0.0
+		return
+	var sprinting = Input.is_action_pressed("sprint")
+	step_timer -= delta
+	if step_timer > 0.0:
+		return
+	step_timer = 0.3 if sprinting else 0.5
+	var step_player = null
+	var c = $FloorRay.get_collider()
+	print("ray: ", c, " ", c.get_groups() if c else "nothing")
+	if c:
+		if c.is_in_group("wood"):
+			step_player = $WoodSteps
+		elif c.is_in_group("grass"):
+			step_player = $GrassSteps
+	if step_player:
+		step_player.pitch_scale = 1.3 if sprinting else 1.0
+		step_player.play()
