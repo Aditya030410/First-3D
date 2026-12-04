@@ -258,7 +258,7 @@ sides = 20
 
 [node name="BOTTOM WALLS" type="Node3D" parent="." unique_id=1568656566]
 
-[node name="stairs" parent="BOTTOM WALLS" unique_id=665092015 instance=ExtResource("17_muem4")]
+[node name="stairs" parent="BOTTOM WALLS" unique_id=665092015 groups=["wood"] instance=ExtResource("17_muem4")]
 transform = Transform3D(0.0137005495, 0, -1.6115248, 0, 3.6974485, 0, 1.1749095, 0, 0.018791897, -20.880089, 0.6380095, -21.313503)
 
 [node name="BottomWall" parent="BOTTOM WALLS" unique_id=1179648263 instance=ExtResource("2_sugp2")]
@@ -425,7 +425,7 @@ transform = Transform3D(-1.0080338e-07, 0, 1.3590165, 0, 2.8762584, 0, -2.306112
 transform = Transform3D(-2.3061125, 0, -1.18809e-07, 0, 2.8762584, 0, 2.0160677e-07, 0, -1.3590165, -18.892502, 6.3509946, -28.30103)
 
 [node name="uppergate" parent="." unique_id=2145302481 instance=ExtResource("5_tefeu")]
-transform = Transform3D(4.8403683, 0, 0, 0, 4.0085325, 0, 0, 0, 1.2342478, -25.62737, 6.6786547, -27.631073)
+transform = Transform3D(4.8403683, 0, 0, 0, 4.0085325, 0, 0, 0, 1.2342478, -25.62737, 6.7838144, -27.631073)
 
 [node name="FLoor and Ceiling" type="Node3D" parent="." unique_id=1356190905]
 
@@ -486,6 +486,9 @@ transform = Transform3D(2.1766992, 0, 0, 0, 1, 0, 0, 0, 6.052905, -18.90643, 17.
 [node name="decors" type="Node3D" parent="." unique_id=975198521]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 22.902988, 0.28957897, 64.595184)
 
+[node name="Tree" parent="decors" unique_id=1197803968 instance=ExtResource("38_pibwh")]
+transform = Transform3D(-2.0124006, 0, 0.67260855, 0, 1.9242, 0, -0.5212931, 0, -2.59654, -12.099379, -0.1909468, -0.6009722)
+
 [node name="car" parent="decors" unique_id=369114787 instance=ExtResource("11_jbj1t")]
 transform = Transform3D(-0.019810347, 0, -0.8013684, 0, 0.66683906, 0, 0.7997947, 0, -0.019849328, 3.9442644, -0.0013230443, -1.7161436)
 
@@ -518,9 +521,9 @@ transform = Transform3D(1.4185003, 0, 0, 0, 0.7174233, 0, 0, 0, 1.3185765, -10.4
 [node name="OmniLight3D" type="OmniLight3D" parent="decors/chandelier" unique_id=1739855786]
 transform = Transform3D(0.14099397, 0, 0, 0, 0.27877545, 0, 0, 0, 0.15167874, 0, 0.07266474, 0)
 light_color = Color(0.69, 0, 0, 1)
-light_energy = 5.0
+light_energy = 3.0
 shadow_enabled = true
-omni_range = 20.0
+omni_range = 15.0
 
 [node name="table" parent="decors" unique_id=2141964795 instance=ExtResource("22_2f3dj")]
 transform = Transform3D(-5.0828028e-08, 0, -0.6690659, 0, 0.8656724, 0, 1.1628097, 0, -2.92458e-08, -7.6938562, 1.2254794, -21.311558)
@@ -532,10 +535,10 @@ transform = Transform3D(-3.0642603e-08, 0, -0.40290356, 0, 0.6138937, 0, 0.70102
 transform = Transform3D(0.3715034, 0, 0, 0, 0.41558772, 0, 0, 0, 0.30391583, -9.936437, 1.2253531, -23.312527)
 
 [node name="lantern" parent="decors" unique_id=548388400 instance=ExtResource("24_2wyq8")]
-transform = Transform3D(2.0529783, 0, 0, 0, 1.6557139, 0, 0, 0, 2.648502, -8.623795, 0.019186001, -19.570448)
+transform = Transform3D(2.0529783, 0, 0, 0, 1.6557139, 0, 0, 0, 2.648502, -8.618847, 0.019186001, -19.569818)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="decors/lantern" unique_id=173543179]
-transform = Transform3D(0.09741945, 0, 0, 0, 0.12079381, 0, 0, 0, 0.075514376, 0.064007044, 0.08487348, 0.10874224)
+transform = Transform3D(0.09741945, 0, 0, 0, 0.12079383, 0, 0, 0, 0.07551438, 0.06400716, 0.083898135, 0.09686279)
 light_color = Color(0.8552414, 0.5503227, 0, 1)
 light_energy = 3.0
 omni_range = 20.0
@@ -990,6 +993,3 @@ offset_top = -23.0
 offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
-
-[node name="Tree" parent="." unique_id=1197803968 instance=ExtResource("38_pibwh")]
-transform = Transform3D(-10.062003, 0, 3.3630428, 0, 9.621, 0, -2.6064653, 0, -12.982699, -37.593903, -0.66515505, 61.590324)
