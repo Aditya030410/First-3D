@@ -12,7 +12,7 @@ const BOB_AMP = 0.08
 var t_bob = 0.0
 
 
-var step_timer = 0.0
+var steptimer = 0.0
 var current_step = null
 
 #fov var
@@ -86,7 +86,7 @@ func _headbob(time) -> Vector3:
 func _footsteps(delta):
 	var moving = is_on_floor() and velocity.length() > 0.5
 	if not moving:
-		step_timer = 0.0
+		steptimer = 0.0
 		_stop_steps()
 		return
 	var sprinting = Input.is_action_pressed("sprint")
@@ -105,9 +105,9 @@ func _footsteps(delta):
 		if not current_step.playing:
 			current_step.play()
 	elif current_step == $GrassSteps:
-		step_timer -= delta
-		if step_timer <= 0.0:
-			step_timer = 0.3 if sprinting else 0.5
+		steptimer -= delta
+		if steptimer <= 0.0:
+			steptimer = 0.3 if sprinting else 0.5
 			$GrassSteps.pitch_scale = 1.3 if sprinting else 1.0
 			$GrassSteps.play()
 func _stop_steps():

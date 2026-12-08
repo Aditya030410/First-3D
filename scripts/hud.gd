@@ -20,7 +20,5 @@ func add_key():
 		all_keys_found()
 
 func all_keys_found():
-	$Narrator.text = "You found them all... but something heard you. Don't get caught."
-	$Narrator.visible = true
-	await get_tree().create_timer(5.0).timeout
-	$Narrator.visible = false
+	print("all keys found")
+	get_tree().call_group("midtro", "start")
