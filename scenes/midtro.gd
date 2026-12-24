@@ -41,15 +41,7 @@ func start():
 	await get_tree().create_timer(6.0).timeout
 	
 	await fade(1.0,1.0)
-	var player = get_tree().get_first_node_in_group("player")
-	var spawn = get_tree().current_scene.find_child("playerspawn", true, false)
-	if player and spawn:
-		player.global_position = spawn.global_position
-		var pcam = player.find_child("Camera3D", true, false)
-		if pcam:
-			pcam.make_current()
-	await fade(0.0,1.5)
-	hide()
+	
 func fade(target,time):
 	var t = create_tween()
 	t.tween_property($ColorRect,"modulate:a", target, time)
