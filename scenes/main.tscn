@@ -261,7 +261,7 @@ height = 4.3187504
 sides = 20
 
 [node name="CSGBox3D14" type="CSGBox3D" parent="CSGCombiner3D" unique_id=418635740]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.160545, -2.0965447, -27.254143)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.518814, -2.0965447, -27.254143)
 operation = 2
 size = Vector3(14.714783, 6.1132813, 10.803589)
 
@@ -471,8 +471,8 @@ transform = Transform3D(-4.2571735, 8.742278e-08, 0, -3.7217393e-07, -1, 0, 0, 0
 [node name="StaticBody3D10" parent="FLoor and Ceiling" unique_id=1544073715 groups=["wood"] instance=ExtResource("6_tefeu")]
 transform = Transform3D(-4.2571735, 8.742278e-08, 0, -3.7217393e-07, -1, 0, 0, 0, 7.399394, -22.232525, 0.31751347, -38.50318)
 
-[node name="floorpanel" parent="FLoor and Ceiling" unique_id=1303798021 groups=["wood"] instance=ExtResource("6_tefeu")]
-transform = Transform3D(-4.2571735, 8.742278e-08, 0, -3.7217393e-07, -1, 0, 0, 0, 1.3372408, -12.797875, 0.31751347, -26.970987)
+[node name="floorpanel" parent="FLoor and Ceiling" unique_id=1303798021 groups=["floorpanel", "wood"] instance=ExtResource("6_tefeu")]
+transform = Transform3D(-4.2571735, 8.742278e-08, 0, -3.7217393e-07, -1, 0, 0, 0, 1.3372408, -22.259823, 0.31751347, -26.970987)
 script = ExtResource("11_5he1u")
 
 [node name="StaticBody3D21" parent="FLoor and Ceiling" unique_id=331153290 groups=["wood"] instance=ExtResource("6_tefeu")]
@@ -1055,5 +1055,5 @@ mesh = SubResource("BoxMesh_cekx0")
 [node name="playerspawn" type="Marker3D" parent="basement" unique_id=116981213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3707886, 0)
 
-[node name="cutscenecam" type="Camera3D" parent="." unique_id=1063406526]
+[node name="cutscenecam" type="Camera3D" parent="." unique_id=1063406526 groups=["midtrocam"]]
 transform = Transform3D(-0.578765, -0.32986686, 0.7458009, 0.023506822, 0.9074101, 0.41958842, -0.81515557, 0.2603745, -0.51742303, -11.917704, 5.2582173, -31.507854)

@@ -8,20 +8,19 @@ var lines = [
 	"Every key you picked up... was a step closer to the door it wanted opened.",
 	"Behind you, the floor begins to breathe.",
 	"Welcome to the Vance house."
-]
-
+	]
+@onready var cam = get_tree().get_first_node_in_group("midtrocam")
 func _ready():
 	add_to_group("midtro")
 	hide()
 
 func start():
 	show()
-	print("midtro started")
 	$Label.text = ""
 	$ColorRect.modulate.a = 0.0
-	var fade = create_tween()
-	fade.tween_property($ColorRect, "modulate:a", 1.0, 2.0)
-	await fade.finished
+	var fadeout = create_tween()
+	fadeout.tween_property($ColorRect, "modulate:a", 1.0, 2.0)
+	await fadeout.finished
 	for line in lines:
 		$Label.text = line
 		$Label.visible_ratio = 0.0
@@ -32,10 +31,26 @@ func start():
 		$AudioStreamPlayer3D.stop()
 		await get_tree().create_timer(2.0).timeout
 	$Label.hide()
-	var cam = get_tree().current_scene.find_child("CutsceneCam", true, false)
 	cam.make_current()
-	var fade_in = create_tween()
-	fade_in.tween_property($ColorRect, "modulate:a", 0.0, 2.0)
-	await fade_in.finished
-	get_tree().call_group("floor_panel", "open")
-	await get_tree().create_timer(3.0).timeout
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await fade(0.0, 1.5)
+	var panel = get_tree().current_scene.find_child("floorpanel",true,false)
+	print("pabnel:", panel)
+	panel.open()
+	await get_tree().create_timer(6.0).timeout
+	
+	await fade(1.0,1.0)
+	var player = get_tree().get_first_node_in_group("player")
+	var spawn = get_tree().current_scene.find_child("playerspawn", true, false)
+	if player and spawn:
+		player.global_position = spawn.global_position
+		var pcam = player.find_child("Camera3D", true, false)
+		if pcam:
+			pcam.make_current()
+	await fade(0.0,1.5)
+	hide()
+func fade(target,time):
+	var t = create_tween()
+	t.tween_property($ColorRect,"modulate:a", target, time)
+	await t.finished
