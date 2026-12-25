@@ -7,7 +7,8 @@ var lines = [
 	"Because it didn't have to.",
 	"Every key you picked up... was a step closer to the door it wanted opened.",
 	"Behind you, the floor begins to breathe.",
-	"Welcome to the Vance house."
+	"Welcome to the Vance house.",
+	"To Be Continued..."
 	]
 @onready var cam = get_tree().get_first_node_in_group("midtrocam")
 func _ready():
@@ -36,7 +37,6 @@ func start():
 	await get_tree().process_frame
 	await fade(0.0, 1.5)
 	var panel = get_tree().current_scene.find_child("floorpanel",true,false)
-	print("pabnel:", panel)
 	panel.open()
 	await get_tree().create_timer(6.0).timeout
 	

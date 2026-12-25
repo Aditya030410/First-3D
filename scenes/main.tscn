@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://5tja3vuqp8ts" path="res://scenes/bottom_wall_Corner.tscn" id="3_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://nylb872ipoww" path="res://scenes/int_wall_1.tscn" id="4_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://b300m3gdgs5my" path="res://models/brown_mud_leaves_01_4k.mtlx/textures/brown_mud_leaves_01_rough_fixed.exr" id="4_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://dilbu0lkoqjq7" path="res://models/historic_western_town_floor_wood_old_xivnaam_high_0.jpg" id="5_2cjbq"]
 [ext_resource type="PackedScene" uid="uid://dme1ie0m40ht6" path="res://scenes/Upper_gate.tscn" id="5_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cnnnga113bcu2" path="res://scenes/floor.tscn" id="6_tefeu"]
 [ext_resource type="Script" uid="uid://c5bhnllpjhhjf" path="res://scenes/floorpanel.gd" id="11_5he1u"]
@@ -72,6 +73,9 @@ heightmap_enabled = true
 heightmap_texture = ExtResource("2_tipki")
 uv1_scale = Vector3(10, 10, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cjqg0"]
+albedo_texture = ExtResource("5_2cjbq")
+
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_cekx0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cekx0"]
@@ -134,8 +138,6 @@ func interact():
 	get_tree().call_group(\"hud\", \"show_prompt\", false, \"\")
 	queue_free()
 "
-
-[sub_resource type="BoxMesh" id="BoxMesh_cekx0"]
 
 [node name="main" type="Node3D" unique_id=527964829]
 
@@ -262,6 +264,7 @@ sides = 20
 
 [node name="CSGBox3D14" type="CSGBox3D" parent="CSGCombiner3D" unique_id=418635740]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.518814, -2.0965447, -27.254143)
+material_override = SubResource("StandardMaterial3D_cjqg0")
 operation = 2
 size = Vector3(14.714783, 6.1132813, 10.803589)
 
@@ -1044,16 +1047,6 @@ offset_top = -23.0
 offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
-
-[node name="basement" type="Node3D" parent="." unique_id=1116967037]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -700, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="basement" unique_id=433318410]
-transform = Transform3D(70, 0, 0, 0, 1, 0, 0, 0, 70, 0, 0, 0)
-mesh = SubResource("BoxMesh_cekx0")
-
-[node name="playerspawn" type="Marker3D" parent="basement" unique_id=116981213]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3707886, 0)
 
 [node name="cutscenecam" type="Camera3D" parent="." unique_id=1063406526 groups=["midtrocam"]]
 transform = Transform3D(-0.578765, -0.32986686, 0.7458009, 0.023506822, 0.9074101, 0.41958842, -0.81515557, 0.2603745, -0.51742303, -11.917704, 5.2582173, -31.507854)
