@@ -927,7 +927,6 @@ volume_db = 15.0
 max_db = 6.0
 
 [node name="intro" type="CanvasLayer" parent="." unique_id=2020781102]
-visible = false
 script = ExtResource("32_qkpxi")
 
 [node name="ColorRect" type="ColorRect" parent="intro" unique_id=1897566111]
