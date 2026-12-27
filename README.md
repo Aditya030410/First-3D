@@ -24,6 +24,8 @@ I SUBMITTED IT TO TAIYAKI !!! <3
 ## AI DECLARATION 
 I used it for debugging and also to add stuff for which i couldnt find tutorials on the yt, like i asked AI abt it and he explained and taught me how i can do it and then i did it myself according to ma needs :)
 
+ITCH LINK - https://aditya0304.itch.io/the-vance-house
+
 <img width="839" height="529" alt="Screenshot 2026-12-01 193442" src="https://github.com/user-attachments/assets/fbb4c165-7c28-47c1-9c46-7686d2790d30" />
 <img width="1302" height="802" alt="Screenshot 2026-12-02 225751" src="https://github.com/user-attachments/assets/fe37e09b-bb46-4dae-8c6c-9528223ca08f" />
 <img width="1151" height="647" alt="Screenshot 2026-12-02 224331" src="https://github.com/user-attachments/assets/fa5de854-4142-4136-bd9c-06333132b582" />
